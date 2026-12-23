@@ -13,7 +13,7 @@
   const allege = () => {
     leger = true; R.classList.add('leger'); D.body.style.background = '';
     $$('.ouvert').forEach(i => i.remove());
-    $$('img[srcset]').forEach(i => { if (i.loading === 'lazy' && !i.complete) { i.removeAttribute('srcset'); if (/bureau/.test(i.getAttribute('src')) && !window.APERCU) i.src = innerWidth < 700 ? '/images/bureau-atelier-700.webp' : '/images/bureau-atelier.webp'; } });
+    $$('img[srcset]').forEach(i => { if (i.loading === 'lazy' && !i.complete) { i.removeAttribute('srcset'); if (/bureau/.test(i.getAttribute('src')) && !window.APERCU) i.src = innerWidth < 700 ? '/images/bureau-photo-700.webp' : '/images/bureau-photo.webp'; } });
   };
   const charge3D = () => new Promise(ok => {
     if (window.Scene3D) return ok(true); const c = $('#scene'); if (!c || !c.dataset.src) return ok(false);
@@ -53,16 +53,22 @@
     };
   }
 
-  /* ---- Bureau de travail : la photo entière, qui s'ouvre une seule fois en arrivant à l'écran ---- */
+  /* ---- Bureau de travail : un cadre qui s'ouvre jusqu'au plein écran (pleine largeur sur téléphone) ---- */
   function bureau() {
-    const s = $('#bureau'); if (!s || leger) return; const c = $('.cadre', s), p = $('.pano img', s), f = $('.bureau-fixe', s); let max = 0;
+    const s = $('#bureau'); if (!s || leger) return; const c = $('.cadre', s), p = $('.pano img', s), f = $('.bureau-fixe', s);
     return () => {
-      const b = s.getBoundingClientRect(); if (max === 1 || !vu(b)) return;
-      const e = max = Math.max(max, k((innerHeight - b.top) / innerHeight, .12, innerWidth < 900 ? .62 : .85));
-      c.style.clipPath = e === 1 ? 'none' : `inset(${((1 - e) * 16).toFixed(2)}% ${((1 - e) * 20).toFixed(2)}% round ${((1 - e) * 40).toFixed(1)}px)`;
-      p.style.transform = e === 1 ? 'none' : `scale(${(1 + .1 * (1 - e)).toFixed(4)})`;
-      f.classList.toggle('outils', e > .8);
+      const b = s.getBoundingClientRect(); if (!vu(b)) return; const h = innerHeight, tel = innerWidth < 901;
+      const e = tel ? k((h - b.top) / h, .12, .68) : k((h * .4 - b.top) / h, 0, 1);
+      c.style.clipPath = e === 1 ? 'none' : `inset(${((1 - e) * (tel ? 14 : 20)).toFixed(2)}% ${((1 - e) * (tel ? 18 : 29)).toFixed(2)}% round ${((1 - e) * 36).toFixed(1)}px)`;
+      p.style.transform = e === 1 ? 'none' : `scale(${(1 + .14 * (1 - e)).toFixed(4)})`;
+      f.classList.toggle('outils', e > .92);
     };
+  }
+  /* ---- Étapes en photos : chacune se dévoile une fois, quand elle arrive à l'écran ---- */
+  function gestes() {
+    const L = $$('.gestes li:not(.vu)'); if (!L.length) return;
+    if (!window.IntersectionObserver) { L.forEach(e => e.classList.add('vu')); return; }
+    const o = new IntersectionObserver(E => E.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vu'); o.unobserve(x.target); } }), { rootMargin: '0px 0px -18% 0px', threshold: .1 }); L.forEach(e => o.observe(e));
   }
   // La vue au microscope fait sa mise au point pendant le défilement
   function oculaire() { const s = $('.oculaire'), e = s?.firstElementChild; if (!s || leger || calme) return; return () => { const b = s.getBoundingClientRect(); if (!vu(b)) return; const t = B((innerHeight - b.top) / (innerHeight * .75)); e.style.filter = t < 1 ? `blur(${(14 * (1 - t)).toFixed(1)}px)` : 'none'; e.style.transform = `scale(${(1.6 - .54 * t).toFixed(3)}) rotate(${(-14 * (1 - t)).toFixed(1)}deg)`; }; }
@@ -115,7 +121,7 @@
       Z.replaceChildren(...L.map((t, i) => { const l = D.createElement('label'), n = D.createElement('input'), s = D.createElement('span'); Object.assign(n, { type: 'radio', name: 'panne', id: 'pan' + i, value: t, checked: t === v }); s.textContent = t; l.append(n, s); return l; }));
       if (v && !L.includes(v) && !f.message.value) f.message.value = v + '. Modèle : ';
       C.textContent = r.dataset.n; C.hidden = false; E.hidden = true;
-      const libre = 'libre' in r.dataset; f.message.required = !libre; $('#facultatif', f).hidden = !libre; if (libre) $$('details.groupe', f).forEach(d => { d.open = false; });
+      $('#carte-seule', f).hidden = !('carte' in r.dataset); const libre = 'libre' in r.dataset; f.message.required = !libre; $('#facultatif', f).hidden = !libre; if (libre) $$('details.groupe', f).forEach(d => { d.open = false; });
     };
     $$('[name=appareil]', f).forEach(r => r.addEventListener('change', maj)); return maj;
   }
@@ -129,7 +135,7 @@
 
   function init(params = new URLSearchParams(location.search)) {
     if (leger) allege();
-    express();
+    express(); gestes();
     actions = [leger ? null : trois(), photo(), bureau(), oculaire(), liquide(), avis(), puzzles(), cartes(), mots(), schema()].filter(Boolean);
     const app = params.get('appareil'), panne = params.get('panne'), f = $('#contact-form');
     if (f) {
@@ -157,5 +163,10 @@
   });
   if (!window.APERCU) { const c = lu(); if (c === 'oui') ga(); else if (!c) bc.hidden = false; }
   window.resetlab = { init, menu, alleger: () => { leger = true; }, haut: () => lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0) };
-  if (leger || !$('#scene')) init(); else { mots()?.(); express(); charge3D().then(ok => { if (!ok) leger = true; init(); }); }
+  if (leger || !$('#scene')) init(); else {
+    mots()?.(); express(); gestes();
+    // Accueil : la 3D se charge après l'ouverture du premier bloc (ou dès le premier défilement), pour garder l'animation fluide
+    const go = () => { if (go.fait) return; go.fait = 1; charge3D().then(ok => { if (!ok) leger = true; init(); }); };
+    if ($('.avec-photo') && scrollY < 50 && !location.hash && !location.search) { setTimeout(go, 2100); ['scroll', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, go, { once: true, passive: true })); } else go();
+  }
 })();
