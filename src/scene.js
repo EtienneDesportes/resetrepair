@@ -165,18 +165,19 @@ const F = {
     const caisse = grp(boite(4.2, .06, 1.5, N.blanc, .02, 0, 1.55), boite(4.2, .06, 1.5, N.blanc, .02, 0, -1.55), boite(.06, 3.1, 1.5, N.blanc, .02, -2.08), boite(.06, 3.1, 1.5, N.blanc, .02, 2.08), boite(.9, .14, 1.6, N.mat, .02, -1.4, -1.65), boite(.9, .14, 1.6, N.mat, .02, 1.4, -1.65));
     return modele(g, [{ o: grille, d: V(0, 0, 3) }, { o: face, d: V(0, 0, 2.2) }, { o: pal, d: V(0, 0, 1.5) }, { o: grp(c), d: V(.5, 0, 1.3) }, { o: grp(ailettes, tubes), d: V(0, 0, -.5) }, { o: comp, d: V(0, 0, 0) }, { o: caisse, d: V(0, 0, -1.4) }], {});
   },
-  lavelinge() {
-    const g = new T.Group(), led = lueur('#ffffff'), rond = (r, t, m, z) => { const o = new T.Mesh(new T.TorusGeometry(r, t, 20, 80), m); o.position.set(0, -.3, z); return o; };
-    const sh = new T.Shape(); sh.moveTo(-1.4, -1.85); sh.lineTo(1.4, -1.85); sh.lineTo(1.4, 1.85); sh.lineTo(-1.4, 1.85); sh.closePath(); const tr = new T.Path(); tr.absarc(0, -.3, .86, 0, Math.PI * 2, true); sh.holes.push(tr);
-    const tole = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: .06, bevelEnabled: false, curveSegments: 48 }), N.blanc); tole.position.z = 1.2;
-    const bt = cyl(.2, .22, .16, N.acier, .25, 1.45, 1.34); bt.rotation.x = Math.PI / 2; const ec = new T.Mesh(new T.PlaneGeometry(.5, .16), led); ec.position.set(.88, 1.45, 1.283);
-    const face = grp(tole, boite(2.72, .03, .02, N.gris, .005, 0, 1.12, 1.27), boite(.85, .36, .03, N.blanc, .03, -.85, 1.45, 1.27), boite(.3, .04, .03, N.gris, .01, -.85, 1.36, 1.29), boite(.62, .28, .02, N.noir, .02, .88, 1.45, 1.27), bt);
-    const vitre = new T.Mesh(new T.SphereGeometry(.72, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), mat('#1a2c52', .06, .1, { transparent: true, opacity: .62 })); vitre.rotation.x = Math.PI / 2; vitre.scale.y = .32; vitre.position.set(0, -.3, 1.3);
-    const porte = grp(rond(.86, .12, N.alu, 1.3), rond(.75, .04, N.mat, 1.33), vitre, boite(.1, .34, .08, N.gris, .03, .86, -.3, 1.42));
-    const tb = new T.Mesh(new T.CylinderGeometry(.98, .98, 1.7, 64, 1, true), mat('#cfd3da', .25, .95, { side: T.DoubleSide })); tb.rotation.x = Math.PI / 2; const tf = cyl(.98, .98, .04, N.acier, 0, 0, 0, 64); tf.rotation.x = Math.PI / 2; tf.position.z = -.85; const trous = []; for (let i = 0; i < 26; i++) for (let j = 0; j < 7; j++) { const a = i / 26 * Math.PI * 2; trous.push([Math.cos(a) * .975, Math.sin(a) * .975, -.7 + j * .23]); }
-    const tambour = grp(tb, tf, inst(new T.SphereGeometry(.03, 8, 6), N.noir, trous)); tambour.position.set(0, -.3, .1);
-    const c = carte(.9, 1.7); c.rotation.z = Math.PI / 2; c.position.set(.2, 1.35, .7); const caisse = grp(boite(2.8, .08, 2.4, N.blanc, .03, 0, 1.85), boite(.05, 3.7, 2.4, N.blanc, .02, -1.38), boite(.05, 3.7, 2.4, N.blanc, .02, 1.38), boite(2.8, 3.7, .05, N.gris, .02, 0, 0, -1.2), boite(2.8, .06, 2.4, N.mat, .02, 0, -1.85));
-    return modele(g, [{ o: porte, d: V(0, 0, 3.4) }, { o: grp(face, ec), d: V(0, 0, 2.3) }, { o: grp(c), d: V(0, .35, 1.7) }, { o: tambour, d: V(0, 0, 1.2) }, { o: caisse, d: V(0, 0, -1.4) }], { led });
+  robot() {
+    const g = new T.Group(), led = lueur('#ffffff'), verre = mat('#bcd4ee', .05, .05, { transparent: true, opacity: .34, side: T.DoubleSide, depthWrite: false });
+    const socle = grp(boite(2.7, .1, 2.3, N.mat, .04, 0, -2.0), boite(.12, 1.42, 2.2, N.blanc, .06, -1.29, -1.25), boite(.12, 1.42, 2.2, N.blanc, .06, 1.29, -1.25), boite(2.7, 1.42, .1, N.blanc, .05, 0, -1.25, -1.1), ...[-1, 1].map(x => cyl(.16, .18, .1, N.noir, x, -2.08, .85, 24)));
+    const bouton = cyl(.34, .37, .2, N.acier, .72, -1.25, 1.26, 48), repere = boite(.05, .2, .03, N.orange, .01, .72, -1.12, 1.37); bouton.rotation.x = Math.PI / 2; const ec = new T.Mesh(new T.PlaneGeometry(.62, .2), led); ec.position.set(-.55, -1.05, 1.226);
+    const facade = grp(boite(2.7, 1.42, .1, N.blanc, .05, 0, -1.25, 1.13), boite(.95, .42, .04, N.noir, .04, -.55, -1.05, 1.19), ec, bouton, repere, ...[0, 1, 2].map(k => boite(.24, .16, .05, k ? N.gris : N.orange, .04, -.88 + k * .33, -1.55, 1.2)));
+    const c = carte(1.15, 1.9); c.rotation.z = Math.PI / 2; c.position.set(0, -1.27, .75);
+    const moteur = grp(cyl(.62, .62, .95, N.gris, 0, -1.35, -.2, 48), ...[0, 1, 2].map(k => cyl(.66, .66, .12, N.cuivre, 0, -1.62 + k * .27, -.2, 48)), cyl(.12, .12, .5, N.acier, 0, -.75, -.2, 24));
+    const dessus = grp(boite(2.7, .16, 2.3, N.blanc, .07, 0, -.5), cyl(1.08, 1.16, .12, N.gris, 0, -.37, 0, 64), cyl(.17, .17, .3, N.acier, 0, -.22, 0, 24));
+    const anse = grp(boite(.5, .16, .3, N.mat, .07, 1.3, .92), boite(.5, .16, .3, N.mat, .07, 1.3, -.02), boite(.18, 1.1, .3, N.mat, .08, 1.55, .45)), ann = (y, r, m) => { const o = new T.Mesh(new T.TorusGeometry(r, .035, 14, 72), m); o.rotation.x = Math.PI / 2; o.position.y = y; return o; };
+    const bol = grp(new T.Mesh(new T.CylinderGeometry(1.2, 1.02, 1.5, 72, 1, true), verre), ann(1.2, 1.2, N.acier), ann(-.28, 1.02, N.acier), ...[0, 1, 2, 3].map(k => boite(.22, .025, .01, N.blanc, .004, -.35, .1 + k * .25, 1.09 + k * .03)), anse); bol.children[0].position.y = .45;
+    const pale = (y, a) => { const o = boite(1.45, .035, .24, N.acier, .015, 0, y); o.rotation.set(.16, a, .1); return o; }, lame = grp(cyl(.13, .2, .95, N.mat, 0, .2, 0, 32), pale(-.08, .35), pale(.22, 1.9));
+    const couvercle = grp(cyl(1.23, 1.25, .14, N.mat, 0, 1.3, 0, 72), cyl(1.0, 1.2, .1, N.gris, 0, 1.41, 0, 72), cyl(.36, .4, .55, N.mat, .35, 1.7, -.1, 48), cyl(.3, .33, .34, N.orange, .35, 2.05, -.1, 48));
+    return modele(g, [{ o: couvercle, d: V(0, 1.5, 0) }, { o: lame, d: V(0, .95, 0) }, { o: bol, d: V(0, .5, 0) }, { o: dessus, d: V(0, .05, 0) }, { o: facade, d: V(0, -.25, 3) }, { o: grp(c), int: 1, d: V(0, -.12, 1.7) }, { o: moteur, int: 1, d: V(0, -.25, .3) }, { o: socle, d: V(0, -.35, -.9) }], { led, mixe: lame });
   },
   cle() {
     const g = new T.Group(), f = (z, m) => boite(1.7, 2.7, .2, m, .3, 0, 0, z), touche = (y, m) => boite(.95, .5, .1, m, .12, 0, y, .24), trait = y => boite(.3, .06, .02, N.blanc, .01, 0, y, .295);
@@ -217,8 +218,8 @@ const F = {
   },
   carte() { const c = carte(2.6, 3.7); return modele(new T.Group(), [{ o: grp(c), d: V(0, 0, 0) }], {}); },
 };
-const POSE = { ps5: [-.62, .1, 1], xbox: [-.6, .3, 1], portable: [-.5, .28, .76], ampli: [-.5, .36, .74], switch: [-.45, .2, 1], carte: [-.55, .25, 1], pac: [-.55, .22, .95], lavelinge: [-.6, .22, 1], cle: [-.5, .15, 1], meuleuse: [-.5, .5, 1.05], camera: [.72, .2, .95], mixage: [-.45, .62, .9], lumieres: [-.45, .38, .9] };
-const SOL = { portable: -1.35, ampli: -1.3, pac: -1.85, lavelinge: -2.05, cle: -2.05, meuleuse: -1.2, camera: -1.1, mixage: -1, lumieres: -1.1 };
+const POSE = { ps5: [-.62, .1, 1], xbox: [-.6, .3, 1], portable: [-.5, .28, .76], ampli: [-.5, .36, .74], switch: [-.45, .2, 1], carte: [-.55, .25, 1], pac: [-.55, .22, .95], robot: [-.5, .2, .8], cle: [-.5, .15, 1], meuleuse: [-.5, .5, 1.05], camera: [.72, .2, .95], mixage: [-.45, .62, .9], lumieres: [-.45, .38, .9] };
+const SOL = { portable: -1.35, ampli: -1.3, pac: -1.85, robot: -1.75 , cle: -2.05, meuleuse: -1.2, camera: -1.1, mixage: -1, lumieres: -1.1 };
 
 /* ---------- Moteur ---------- */
 export function creer(canvas, fixe) {
@@ -259,7 +260,7 @@ export function creer(canvas, fixe) {
         const pi = k(s, .585, .615), sor = k(s, .71, .74); cd.pince.visible = pi > 0 && sor < 1; cd.pince.position.copy(cd.base).addScaledVector(haut, o < 1 ? Math.max(1 - pi, o) : Math.max(1 - v, sor)); cd.pince.rotation.set(.95, 0, -.75);
       }
       piv.rotation.set(rx, ry, 0); const z = e.z || 1; piv.scale.setScalar(Math.max(.001, ech * po[2] * z)); m.eclate(ex, loin, 'carte');
-      if (m.tourne) m.tourne.rotation.x += dt * 4; if (m.vol) { m.vol.rotation.y = Math.sin(now / 1400) * 1.1; m.g.traverse(q => { if (q.name === 'aig') q.rotation.z = .15 + Math.sin(now / 170 + q.position.x) * .22 + Math.sin(now / 430) * .3; }); }
+      if (m.tourne) m.tourne.rotation.x += dt * 4; if (m.mixe && !fixe) m.mixe.rotation.y += dt * 5; if (m.vol) { m.vol.rotation.y = Math.sin(now / 1400) * 1.1; m.g.traverse(q => { if (q.name === 'aig') q.rotation.z = .15 + Math.sin(now / 170 + q.position.x) * .22 + Math.sin(now / 430) * .3; }); }
       if (m.led) m.led.map ? m.led.color.setScalar(mix(.05, 1, led)) : m.led.color.set(nom === 'ps5' ? '#bcd6ff' : nom === 'ampli' ? '#ffb35c' : '#ffffff').multiplyScalar(mix(.03, 1.3, led));
       S.updateMatrixWorld(); if (cd) cd.vieux.parent.localToWorld(TH.uP.value.copy(cd.base));
       TH.uTh.value = th; TH.uY.value = uy; TH.uR.value = mix(1.25, .42, zoom); TH.uH.value = th;
