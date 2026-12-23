@@ -121,7 +121,7 @@
       Z.replaceChildren(...L.map((t, i) => { const l = D.createElement('label'), n = D.createElement('input'), s = D.createElement('span'); Object.assign(n, { type: 'radio', name: 'panne', id: 'pan' + i, value: t, checked: t === v }); s.textContent = t; l.append(n, s); return l; }));
       if (v && !L.includes(v) && !f.message.value) f.message.value = v + '. Modèle : ';
       C.textContent = r.dataset.n; C.hidden = false; E.hidden = true;
-      $('#carte-seule', f).hidden = !('carte' in r.dataset); const libre = 'libre' in r.dataset; f.message.required = !libre; $('#facultatif', f).hidden = !libre; if (libre) $$('details.groupe', f).forEach(d => { d.open = false; });
+      $('#carte-seule', f).hidden = !('carte' in r.dataset);
     };
     $$('[name=appareil]', f).forEach(r => r.addEventListener('change', maj)); return maj;
   }
@@ -152,16 +152,6 @@
   bg.addEventListener('click', () => menu(!nav.classList.contains('ouvert')));
   addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
-  /* ---- Mesure d'audience, uniquement après accord ---- */
-  const bc = $('#cookies'), lu = () => { try { return localStorage.getItem('audience'); } catch { return 'non'; } };
-  const ga = () => { if (window.gtag) return; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', 'G-FBBN11WEK6'); const s = D.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FBBN11WEK6'; D.head.append(s); };
-  D.addEventListener('click', e => {
-    const b = e.target.closest('[data-ok],[data-cookies]'); if (!b) return;
-    if ('cookies' in b.dataset) { bc.hidden = false; $('button', bc).focus(); return; }
-    const avant = lu(); try { localStorage.setItem('audience', b.dataset.ok); } catch {}
-    bc.hidden = true; if (b.dataset.ok === 'oui') ga(); else if (avant === 'oui') { D.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (n.startsWith('_ga')) ['', '.resetlab.fr'].forEach(d => { D.cookie = `${n}=;max-age=0;path=/${d && ';domain=' + d}`; }); }); location.reload(); }
-  });
-  if (!window.APERCU) { const c = lu(); if (c === 'oui') ga(); else if (!c) bc.hidden = false; }
   window.resetlab = { init, menu, alleger: () => { leger = true; }, haut: () => lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0) };
   if (leger || !$('#scene')) init(); else {
     mots()?.(); express(); gestes();
