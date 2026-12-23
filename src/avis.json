@@ -1,0 +1,103 @@
+{
+ "note": 4.9,
+ "total": 79,
+ "lien": "https://share.google/iiDjsItR4MQvfXTQg",
+ "liste": [
+  {
+   "nom": "Manu",
+   "date": "Visite en avril 2026",
+   "note": 5,
+   "appareil": "Console lumières",
+   "panne": "Carte électronique",
+   "texte": "… en moins de 24h à fait un superbe effort pour nous réparer une carte électronique défaillante …"
+  },
+  {
+   "nom": "Florian",
+   "date": "Visite en octobre 2026",
+   "note": 5,
+   "appareil": "PS5",
+   "panne": "Court-circuit",
+   "texte": "Étienne a diagnostiqué un court-circuit sur la carte mère, puis l'a réparée par micro-soudure."
+  },
+  {
+   "nom": "Paul",
+   "date": "Visite en mars 2026",
+   "note": 5,
+   "appareil": "Pompe à chaleur",
+   "panne": "Carte principale",
+   "texte": "Deux jours ont suffi au diagnostic et réparation de la carte CPU principale …"
+  },
+  {
+   "nom": "Naomi",
+   "date": "Visite en janvier 2026",
+   "note": 5,
+   "appareil": "MacBook",
+   "panne": "Ne s’allumait plus",
+   "texte": "Il a fait de la micro soudure que d’autres réparateurs ne voulaient même pas tenter."
+  },
+  {
+   "nom": "Christophe",
+   "date": "Visite en octobre 2026",
+   "note": 5,
+   "appareil": "Chauffage",
+   "panne": "Carte électronique",
+   "texte": "Cela m’a évité de changer une pièce complète."
+  },
+  {
+   "nom": "Alexandre",
+   "date": "Visite en mars 2026",
+   "note": 5,
+   "appareil": "Carte son",
+   "panne": "Connecteur USB-C",
+   "texte": "… je l'ai récupéré deux jours après comme neuve !"
+  },
+  {
+   "nom": "Axel",
+   "date": "Visite en décembre 2026",
+   "note": 5,
+   "appareil": "Caméra",
+   "panne": "Port de charge",
+   "texte": "Réparation port de charge sur une caméra parfaite."
+  },
+  {
+   "nom": "Esta",
+   "date": "Visite en février 2026",
+   "note": 5,
+   "appareil": "PS5",
+   "panne": "Port HDMI",
+   "texte": "… port HDMI défectueux à 14h40 et je l'ai récupérée à 18h."
+  },
+  {
+   "nom": "Madjid",
+   "date": "Visite en novembre 2026",
+   "note": 5,
+   "appareil": "Portail motorisé",
+   "panne": "Photocellules",
+   "texte": "Compréhension de problème, proposition d'un tarif juste, réparation rapide."
+  },
+  {
+   "nom": "Caroline",
+   "date": "Visite en mars 2026",
+   "note": 5,
+   "appareil": "PC",
+   "panne": "Irréparable",
+   "texte": "… très pro et nous n’avons rien eu à payer."
+  },
+  {
+   "nom": "Florian",
+   "date": "Visite en février 2026",
+   "note": 5,
+   "appareil": "Compteur de moto",
+   "panne": "Condensateur",
+   "texte": "Travail réalisé à la perfection."
+  },
+  {
+   "nom": "Lisa",
+   "date": "Visite en février 2026",
+   "note": 5,
+   "appareil": "Enceinte JBL",
+   "panne": "Ne démarrait plus",
+   "texte": "La réparation électronique a été prise en charge rapidement, tout c’est super bien passé …"
+  }
+ ]
+}
