@@ -233,7 +233,7 @@ export function creer(canvas, fixe) {
   const get = n => { if (!M[n]) { M[n] = F[n](); piv.add(M[n].g); M[n].g.visible = false; } return M[n]; };
   let nom = 'ps5', voulu = 'ps5', sw = 1, w = 0, h = 0, t0 = performance.now(), dern = t0, mx = 0, my = 0, sx = 0, sy = 0, px = 0;
   const cible = new T.Vector3(), P = new T.Vector3();
-  const taille = () => { const b = canvas.getBoundingClientRect(); if (b.width !== w || b.height !== h) { w = b.width; h = b.height; r.setSize(w, h, false); cam.aspect = w / h; } };
+  const taille = () => { const l = canvas.clientWidth, t = canvas.clientHeight; if (l !== w || t !== h) { w = l; h = t; r.setSize(w, h, false); cam.aspect = w / h; } };
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   const api = {
     choisir(n) { if (F[n]) voulu = n; }, forcer(n) { nom = voulu = n; sw = 1; t0 = performance.now(); }, get nom() { return nom; },
