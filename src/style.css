@@ -193,3 +193,5 @@ html:is(.leger,:not(.js)) .recit{height:auto;background:var(--fond)}html:is(.leg
 #scene.logee{position:absolute;inset:0;height:100%;z-index:-1}
 /* Téléphone et tablette : le numéro est déjà dans la barre du bas */
 @media(max-width:900px){.lieux .appel{display:none}}@media(max-width:700px) and (min-height:721px){.avec-photo .hero-photo{aspect-ratio:1000/760}}@media(max-width:700px) and (max-height:720px){.avec-photo .hero-photo{aspect-ratio:2.1}}
+/* Téléphone : deux étiquettes au-dessus de la console, une en dessous */
+@media(max-width:900px){.reperes a:nth-child(1){--p:85%}.reperes a:nth-child(2){--p:50%}.reperes a:nth-child(3){--p:15%}.reperes a:nth-child(2):after{top:auto;bottom:100%}}

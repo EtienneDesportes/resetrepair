@@ -33,7 +33,13 @@
     const c = $('#scene'), H = $('#hero'), Q = $('#recit'); if (!c) return;
     if (c !== toile) { toile = c; foyer = c.parentNode; api = window.Scene3D ? Scene3D(c, false) : null; if (api && H?.dataset.modele) api.forcer(H.dataset.modele); }
     if (!api) { allege(); return; }
-    const li = Q ? $$('li', Q) : [], cadre = Q && $('.recit-fixe', Q), rep = Q && $('.reperes', Q), rA = Q ? $$('.reperes a', Q) : [], fil = Q && $('.fil i', Q), S = [.055, .33, .5, .605, .8]; let act = -1, doux = null; const o = {};
+    const li = Q ? $$('li', Q) : [], cadre = Q && $('.recit-fixe', Q), rep = Q && $('.reperes', Q), rA = Q ? $$('.reperes a', Q) : [], fil = Q && $('.fil i', Q), S = [.055, .33, .5, .605, .8]; let act = -1, doux = null, cle = '', P = []; const o = {};
+    // Téléphone : la console se place et se réduit dans l'espace libre entre le menu et le texte de l'étape
+    const place = (e, h) => { const haut = 84, libre = Math.max(120, e.offsetTop - 14 - haut); return [Math.min(-.08, (haut + libre / 2) / h - .5), Math.max(.5, Math.min(1, libre / (innerWidth * .76)))]; };
+    const ajuste = (s, h) => {
+      const n = `${innerWidth}x${h}x${act}`; if (n !== cle) { cle = n; P = [place(li[0], h), place(li[1], h), [-.13, 1], place(li[5], h)]; }
+      const a = k(s, .045, .1), b = k(s, .3, .38), c = k(s, .77, .88); return [0, 1].map(j => { const x = P[0][j] + (P[1][j] - P[0][j]) * a, y = x + (P[2][j] - x) * b; return y + (P[3][j] - y) * c; });
+    };
     return () => {
       const bh = H?.getBoundingClientRect(), bq = Q?.getBoundingClientRect(), etroit = innerWidth <= 900;
       if (bq && vu(bq)) {
@@ -45,8 +51,13 @@
         const ouv = s > .19 && s < .31; rep.classList.toggle('vu', ouv);
         fil.style.transform = etroit ? `scaleX(${s})` : `scaleY(${s})`;
         const cen = k(s, .06, .2) * (1 - k(s, .86, .95));
-        api.rendre({ s, dx: etroit ? 0 : .2 * (1 - cen) + .22 * k(s, .32, .42) * (1 - k(s, .47, .55)) + .1 * k(s, .47, .55) * (1 - k(s, .74, .84)) + .06 * cen * (1 - k(s, .32, .42)), dy: (etroit ? -.13 : -.13 * cen * (1 - k(s, .32, .42)) - .13 * k(s, .74, .8) * (1 - k(s, .86, .95))) });
-        if (ouv) rA.forEach((a, j) => { api.projette(a.dataset.part, o); const y = o.y - hc * (etroit ? .13 : .2) - (etroit ? [0, 80, 0][j] : [0, 0, -90][j]) - a.offsetHeight; a.style.transform = `translate(${Math.max(8, Math.min(innerWidth - a.offsetWidth - 8, o.x - a.offsetWidth * (etroit ? .5 : [.95, .3, .1][j])))}px,${Math.max(76, y)}px)`; });
+        const [py, pz] = etroit ? ajuste(s, hc) : [0, 1];
+        api.rendre({ s, z: pz, dx: etroit ? 0 : .2 * (1 - cen) + .22 * k(s, .32, .42) * (1 - k(s, .47, .55)) + .1 * k(s, .47, .55) * (1 - k(s, .74, .84)) + .06 * cen * (1 - k(s, .32, .42)), dy: (etroit ? py : -.13 * cen * (1 - k(s, .32, .42)) - .13 * k(s, .74, .8) * (1 - k(s, .86, .95))) });
+        if (ouv) rA.forEach((a, j) => {
+          api.projette(a.dataset.part, o); const l = a.offsetWidth, t = a.offsetHeight, d = innerWidth * .18 * pz + 22; // d : demi-hauteur de la console et trait
+          const x = o.x - l * (etroit ? [.85, .5, .15] : [.95, .3, .1])[j], y = etroit ? (j === 1 ? o.y + d : o.y - d - t) : o.y - hc * .2 - [0, 0, -90][j] - t;
+          a.style.transform = `translate(${Math.max(8, Math.min(innerWidth - l - 8, x))}px,${Math.max(76, y)}px)`;
+        });
       } else if (bh && vu(bh) && !H.classList.contains('avec-photo')) {
         const p = B(-bh.top / bh.height), court = H.classList.contains('court'); c.style.visibility = 'visible'; loge(c, etroit && court ? H : null); if (H.dataset.modele) api.choisir(H.dataset.modele);
          api.rendre({ h: p, dx: etroit ? 0 : .265, dy: etroit ? (court ? ($('.preuves', H).getBoundingClientRect().bottom - bh.top + Math.min(innerWidth * .46, 260)) / bh.height - .5 : .045 - p * .6) : -p * .35 });
