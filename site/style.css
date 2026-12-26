@@ -189,3 +189,7 @@ html:is(.leger,:not(.js)) .recit{height:auto;background:var(--fond)}html:is(.leg
 @media(max-width:1000px){.gestes li h3:after{display:none}}
 @media(max-width:700px){.gestes .points.quatre{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.gestes .cliche{border-radius:18px;margin-bottom:14px}.gestes h3{font-size:19px;gap:9px;margin-bottom:8px}.gestes .points i{width:30px;height:30px;font-size:16px}.gestes p{font-size:15px;line-height:1.42}.js .gestes li{--d:0!important}.js .gestes li:nth-child(even){--d:1!important}}
 @media(prefers-reduced-motion:reduce){.js .gestes .cliche{clip-path:none;opacity:0;transition:opacity 1.1s calc(var(--d)*.14s)}.js .gestes .vu .cliche{clip-path:none;opacity:1}.js .gestes .cliche img,.js .gestes .vu:hover .cliche img{scale:1;transition:none}.js .gestes :is(h3,p){translate:0 0}}
+/* 3D logée dans son bloc */
+#scene.logee{position:absolute;inset:0;height:100%;z-index:-1}
+/* Téléphone et tablette : le numéro est déjà dans la barre du bas */
+@media(max-width:900px){.lieux .appel{display:none}}@media(max-width:700px) and (min-height:721px){.avec-photo .hero-photo{aspect-ratio:1000/760}}@media(max-width:700px) and (max-height:720px){.avec-photo .hero-photo{aspect-ratio:2.1}}

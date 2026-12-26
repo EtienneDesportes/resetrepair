@@ -11,7 +11,7 @@
   const lente = () => location.hash === '#leger' || memo() === '1' || !!reseau && (reseau.saveData || /2g|3g/.test(reseau.effectiveType || '') || reseau.downlink > 0 && reseau.downlink < 1.5);
   let leger = lente();
   const allege = () => {
-    leger = true; R.classList.add('leger'); D.body.style.background = '';
+    leger = true; R.classList.add('leger'); $$('.recit').forEach(e => { e.style.background = ''; });
     $$('.ouvert').forEach(i => i.remove());
     $$('img[srcset]').forEach(i => { if (i.loading === 'lazy' && !i.complete) { i.removeAttribute('srcset'); if (/bureau/.test(i.getAttribute('src')) && !window.APERCU) i.src = innerWidth < 700 ? '/images/bureau-photo-700.webp' : '/images/bureau-photo.webp'; } });
   };
@@ -23,33 +23,34 @@
 
   const lenis = window.Lenis && !calme && !leger ? new Lenis({ lerp: .11 }) : null;
   const vu = (b, m = 0) => b.bottom > -m && b.top < innerHeight + m;
-  const avance = b => B(-b.top / (b.height - innerHeight)); // 0..1 dans une section épinglée
+  const avance = (b, h) => B(-b.top / (b.height - h)); // 0..1 dans une section épinglée
 
   /* ---- 3D : premier écran et récit de réparation ---- */
-  let api = null, toile = null;
+  let api = null, toile = null, foyer = null;
+  // La 3D est logée dans le bloc qu'elle illustre : c'est le navigateur qui la déplace au défilement, sans rattrapage ni saut
+  const loge = (c, hote) => { const e = hote || foyer; if (c.parentNode !== e) { e.prepend(c); c.classList.toggle('logee', !!hote); } };
   function trois() {
     const c = $('#scene'), H = $('#hero'), Q = $('#recit'); if (!c) return;
-    if (c !== toile) { toile = c; api = window.Scene3D ? Scene3D(c, false) : null; if (api && H?.dataset.modele) api.forcer(H.dataset.modele); }
+    if (c !== toile) { toile = c; foyer = c.parentNode; api = window.Scene3D ? Scene3D(c, false) : null; if (api && H?.dataset.modele) api.forcer(H.dataset.modele); }
     if (!api) { allege(); return; }
-    const li = Q ? $$('li', Q) : [], rep = Q && $('.reperes', Q), rA = Q ? $$('.reperes a', Q) : [], fil = Q && $('.fil i', Q), S = [.055, .33, .5, .605, .8]; let act = -1, doux = null; const o = {};
+    const li = Q ? $$('li', Q) : [], cadre = Q && $('.recit-fixe', Q), rep = Q && $('.reperes', Q), rA = Q ? $$('.reperes a', Q) : [], fil = Q && $('.fil i', Q), S = [.055, .33, .5, .605, .8]; let act = -1, doux = null; const o = {};
     return () => {
       const bh = H?.getBoundingClientRect(), bq = Q?.getBoundingClientRect(), etroit = innerWidth <= 900;
       if (bq && vu(bq)) {
-        const x = avance(bq); doux = doux === null || Math.abs(x - doux) > .3 ? x : doux + (x - doux) * .2; const s = doux;
+        loge(c, cadre); const hc = cadre.clientHeight, x = avance(bq, hc); doux = doux === null || Math.abs(x - doux) > .3 ? x : doux + (x - doux) * .2; const s = doux;
         const n = k(s, .3, .38) * (1 - k(s, .78, .86)), m = (a, b) => Math.round(a + (b - a) * n);
-        c.style.visibility = 'visible'; D.body.style.background = `rgb(${m(233, 7)},${m(239, 13)},${m(248, 36)})`; Q.classList.toggle('nuit', n > .5);
+        c.style.visibility = 'visible'; Q.style.background = `rgb(${m(233, 7)},${m(239, 13)},${m(248, 36)})`; Q.classList.toggle('nuit', n > .5);
         let i = S.findIndex(v => s < v); if (i < 0) i = 5; if (s > .8 && s < .9) i = 4.5;
         if (i !== act) { act = i; li.forEach((e, j) => { e.classList.toggle('vu', j === i); e.classList.toggle('parti', j < i); }); }
         const ouv = s > .19 && s < .31; rep.classList.toggle('vu', ouv);
         fil.style.transform = etroit ? `scaleX(${s})` : `scaleY(${s})`;
         const cen = k(s, .06, .2) * (1 - k(s, .86, .95));
-        api.rendre({ s, dx: etroit ? 0 : .2 * (1 - cen) + .22 * k(s, .32, .42) * (1 - k(s, .47, .55)) + .1 * k(s, .47, .55) * (1 - k(s, .74, .84)) + .06 * cen * (1 - k(s, .32, .42)), dy: Math.max(0, bq.top / innerHeight) + Math.min(0, bq.bottom / innerHeight - 1) + (etroit ? -.13 : -.13 * cen * (1 - k(s, .32, .42)) - .13 * k(s, .74, .8) * (1 - k(s, .86, .95))) });
-        if (ouv) rA.forEach((a, j) => { api.projette(a.dataset.part, o); const y = o.y - innerHeight * (etroit ? .13 : .2) - (etroit ? [0, 62, 0][j] : [0, 0, -90][j]) - a.offsetHeight; a.style.transform = `translate(${Math.max(8, Math.min(innerWidth - a.offsetWidth - 8, o.x - a.offsetWidth * (etroit ? .5 : [.95, .3, .1][j])))}px,${Math.max(76, y)}px)`; });
+        api.rendre({ s, dx: etroit ? 0 : .2 * (1 - cen) + .22 * k(s, .32, .42) * (1 - k(s, .47, .55)) + .1 * k(s, .47, .55) * (1 - k(s, .74, .84)) + .06 * cen * (1 - k(s, .32, .42)), dy: (etroit ? -.13 : -.13 * cen * (1 - k(s, .32, .42)) - .13 * k(s, .74, .8) * (1 - k(s, .86, .95))) });
+        if (ouv) rA.forEach((a, j) => { api.projette(a.dataset.part, o); const y = o.y - hc * (etroit ? .13 : .2) - (etroit ? [0, 80, 0][j] : [0, 0, -90][j]) - a.offsetHeight; a.style.transform = `translate(${Math.max(8, Math.min(innerWidth - a.offsetWidth - 8, o.x - a.offsetWidth * (etroit ? .5 : [.95, .3, .1][j])))}px,${Math.max(76, y)}px)`; });
       } else if (bh && vu(bh) && !H.classList.contains('avec-photo')) {
-        const p = B(-bh.top / bh.height); c.style.visibility = 'visible'; D.body.style.background = '';
-        const court = H.classList.contains('court'); if (H.dataset.modele) api.choisir(H.dataset.modele);
-         api.rendre({ h: p, dx: etroit ? 0 : .265, dy: etroit ? (court ? ($('.preuves', H).getBoundingClientRect().bottom + Math.min(innerWidth * .46, innerHeight * .3)) / innerHeight - .5 : .045 - p * .6) : -p * .35 });
-      } else { c.style.visibility = 'hidden'; D.body.style.background = ''; }
+        const p = B(-bh.top / bh.height), court = H.classList.contains('court'); c.style.visibility = 'visible'; loge(c, etroit && court ? H : null); if (H.dataset.modele) api.choisir(H.dataset.modele);
+         api.rendre({ h: p, dx: etroit ? 0 : .265, dy: etroit ? (court ? ($('.preuves', H).getBoundingClientRect().bottom - bh.top + Math.min(innerWidth * .46, 260)) / bh.height - .5 : .045 - p * .6) : -p * .35 });
+      } else c.style.visibility = 'hidden';
     };
   }
 
