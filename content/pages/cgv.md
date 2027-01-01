@@ -28,7 +28,7 @@ sections:
         <li>Numéro SIREN : 822 831 251</li>
         <li>Site internet : <a href="https://www.resetlab.fr/" style="color: #ffffff; text-decoration: underline;">https://www.resetlab.fr/</a></li>
         <li>E-mail : <a href="mailto:etienne@resetlab.fr" style="color: #ffffff; text-decoration: underline;">etienne@resetlab.fr</a></li>
-        <li>Téléphone : 06 78 23 50 40</li>
+        <li>Téléphone : 06 70 89 23 66</li>
         <li>TVA : TVA non applicable, article 293 B du Code Général des Impôts (CGI).</li>
       </ul>
 

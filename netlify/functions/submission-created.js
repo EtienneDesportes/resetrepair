@@ -21,7 +21,7 @@ const FORM_DEVIS = 'contact-form';
 const COMPANY = {
     name: 'RESET LAB',
     line: 'Etienne Desportes, entrepreneur individuel - 21 rue du Soleil, 67300 Schiltigheim - SIRET 822 831 251 00035',
-    contact: 'etienne@resetlab.fr - 06 78 23 50 40 - www.resetlab.fr'
+    contact: 'etienne@resetlab.fr - 06 70 89 23 66 - www.resetlab.fr'
 };
 
 function clean(value, max = 3000) {
