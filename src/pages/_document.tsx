@@ -21,7 +21,7 @@ export default function Document() {
               "image": "https://www.resetlab.fr/images/header%20image.webp",
               "description": "Expert en réparation électronique à Schiltigheim. Spécialiste micro-soudure sur Console, Macbook, Carte-Mère, PC, Audio, etc...",
               "url": "https://www.resetlab.fr",
-              "telephone": "+33678235040",
+              "telephone": "+33670892366",
               "priceRange": "€",
               "address": {
                 "@type": "PostalAddress",
